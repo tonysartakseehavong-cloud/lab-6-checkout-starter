@@ -44,7 +44,12 @@ function App() {
 
   // called by <Checkout /> once the form is valid
   function placeOrder(customer) {
-    setOrder({ customer, items: cart, total });
+    setOrder({
+      customer,
+      items: cart,
+      total,
+      grandTotal: customer.grandTotal ?? total + (customer.delivery === "home" ? 20000 : 0),
+    });
     setCart([]);
     setView("done");
   }
